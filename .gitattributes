@@ -1,0 +1,4 @@
+third_party/pawnio-modules/source/*.p -text
+third_party/pawnio-modules/source/include/*.inc -text
+third_party/pawnio-modules/source/COPYING -text
+third_party/pawnio-modules/source/build.sh text eol=lf

@@ -36,6 +36,9 @@ Copy-Item -LiteralPath (Join-Path $build 'HwWidgets.exe'), (Join-Path $build 'Hw
 foreach ($name in 'AMDFamily17.bin', 'IntelMSR.bin', 'COPYING') {
     Copy-Item -LiteralPath (Join-Path $build "modules\$name") -Destination (Join-Path $files 'modules') -Force
 }
+$pawnioSource = Join-Path $files 'modules\PawnIO-Modules-source'
+New-Item -ItemType Directory -Path $pawnioSource -Force | Out-Null
+Copy-Item -Path (Join-Path $root 'third_party\pawnio-modules\source\*') -Destination $pawnioSource -Recurse -Force
 Copy-Item -LiteralPath (Join-Path $root 'third_party\nlohmann\LICENSE.MIT') -Destination (Join-Path $licenses 'nlohmann-LICENSE.txt') -Force
 Copy-Item -LiteralPath (Join-Path $root 'third_party\igcl\LICENSE') -Destination (Join-Path $licenses 'intel-IGCL-LICENSE.txt') -Force
 Copy-Item -LiteralPath (Join-Path $root 'third_party\pawnio-modules\COPYING') -Destination (Join-Path $licenses 'PawnIO-Modules-COPYING.txt') -Force

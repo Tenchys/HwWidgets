@@ -150,7 +150,7 @@ Estos valores son metas de desarrollo que se comprobarán con una compilación c
 | 007 | Actualizar la detección de juegos en la versión 2.0.1. Reconocer League of Legends en cualquier modo de ventana por su ejecutable o título, incluir las bibliotecas Riot y juegos registrados en Windows, excluir los clientes y launchers y mantener la lectura del juego aunque pierda el foco. |
 | 008 | Revisar la interfaz en la versión 2.0.2 para acercarla al concepto visual AMD aprobado. Incorporar marco, iconografía, tarjetas, controles del widget y el render de comprobación del núcleo gráfico nativo. |
 
-| 009 | Trasladar el proyecto C++ a E:\DEVEL\HwWidgetC++ y mantenerlo en un repositorio Git local independiente. El SDK ADLX, las compilaciones y los paquetes se conservan localmente fuera del control de versiones. |
+| 009 | Trasladar el proyecto C++ a un repositorio Git independiente. El SDK ADLX, las compilaciones y los paquetes se conservan localmente fuera del control de versiones. |
 
 ### Validación de FPS de la revisión 007
 

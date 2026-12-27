@@ -20,6 +20,8 @@ The official signed AMDFamily17.bin and IntelMSR.bin are shipped unmodified.
 Source: https://github.com/namazso/PawnIO.Modules/tree/0.2.5
 Release: https://github.com/namazso/PawnIO.Modules/releases/tag/0.2.5
 License: LGPL-2.1-or-later, included as PawnIO-Modules-COPYING.txt.
+Corresponding source for the two distributed modules is in modules/PawnIO-Modules-source
+in portable and installer packages. See its README.md for provenance and build instructions.
 The separate PawnIO driver is downloaded only if the user requests it.
 Driver source: https://github.com/namazso/PawnIO
 
