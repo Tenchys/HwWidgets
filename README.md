@@ -32,6 +32,12 @@ El modo demo utiliza valores simulados. La consola informa de los proveedores y 
 
 Las configuraciones C++ se guardan en `%AppData%\HwWidgets-Cplus\settings.json`, con importación inicial de la configuración de C# cuando exista. Los registros se encuentran en `%LocalAppData%\HwWidgets-Cplus\logs`.
 
+## Flujo de promoción
+
+Los cambios se integran mediante PR de `feature/*` a `testing` y después mediante PR de `testing` a `master`. El workflow `Promotion source` comprueba que el origen de cada PR hacia `master` sea `testing` del repositorio `Tenchys/HwWidgets` (ID `1514359237`). El check `promotion-source-testing` debe configurarse como obligatorio en la protección de `master` para exigirlo al fusionar.
+
+Los checks de GitHub se asocian a un SHA de commit. Un mismo SHA puede aparecer en varias ramas o PR, por lo que un check obligatorio por sí solo no garantiza de forma absoluta la identidad del PR de origen. Para una garantía estricta, la promoción debe validarse también en el momento de la fusión mediante un mecanismo que compruebe el PR concreto.
+
 ## Documentación
 
 - [Decisiones](mds/desiciones.md)
