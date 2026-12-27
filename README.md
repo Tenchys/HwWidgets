@@ -38,6 +38,8 @@ Los cambios se integran mediante PR de `feature/*` a `testing` y después median
 
 Los checks de GitHub se asocian a un SHA de commit. Un mismo SHA puede aparecer en varias ramas o PR, por lo que un check obligatorio por sí solo no garantiza de forma absoluta la identidad del PR de origen. Para una garantía estricta, la promoción debe validarse también en el momento de la fusión mediante un mecanismo que compruebe el PR concreto.
 
+Además, un PR puede modificar el propio workflow `pull_request` y falsificar el resultado del check. Para protegerse frente a modificaciones maliciosas, se requiere una autoridad exclusiva de fusión, como una GitHub App que valide el repositorio y la rama de origen del PR concreto antes de fusionarlo. La protección de `master` debe impedir las fusiones y los cambios directos que eludan esa autoridad.
+
 ## Documentación
 
 - [Decisiones](mds/desiciones.md)
