@@ -1,4 +1,4 @@
-# HwWidgets 2.0 C++
+# HwWidgets 1.0.0 C++
 
 Monitor de hardware nativo para Windows x64, diseñado en C++20 con Win32, Direct2D y DirectWrite.
 
@@ -23,9 +23,9 @@ El script compila Release, ejecuta las pruebas y genera los artefactos en `artif
 ## Ejecución y diagnóstico
 
 ```powershell
-.\artifacts\portable-2.0.2\HwWidgets.exe
-.\artifacts\portable-2.0.2\HwWidgets.exe --demo
-.\artifacts\portable-2.0.2\HwWidgetsProbe.exe
+.\artifacts\portable-1.0.0\HwWidgets.exe
+.\artifacts\portable-1.0.0\HwWidgets.exe --demo
+.\artifacts\portable-1.0.0\HwWidgetsProbe.exe
 ```
 
 El modo demo utiliza valores simulados. La consola informa de los proveedores y de los motivos de las lecturas no disponibles. La temperatura de CPU mediante PawnIO requiere que el controlador esté instalado y permita el acceso de lectura. El modo de CPU AMD sin PawnIO se encuentra en validación.

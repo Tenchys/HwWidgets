@@ -22,6 +22,10 @@ namespace {
 constexpr UINT update_message = WM_APP + 1;
 constexpr UINT tray_message = WM_APP + 2;
 constexpr wchar_t class_name[] = L"HwWidgets.Cplus.Window";
+constexpr wchar_t app_title[] = L"HwWidgets 1.0.0";
+constexpr wchar_t demo_title[] = L"HwWidgets 1.0.0 · DEMO";
+
+constexpr const wchar_t* window_title(bool demo) { return demo ? demo_title : app_title; }
 constexpr float title_height = 46.0f;
 constexpr float sidebar_width = 208.0f;
 constexpr float secondary_page_offset = 56.0f;
@@ -133,7 +137,7 @@ public:
         wc.lpszClassName = class_name;
         if (!RegisterClassExW(&wc)) return 1;
         main_ = std::make_unique<Surface>(this, factory_.Get(), text_factory_.Get(), -2);
-        const HWND window = CreateWindowExW(0, class_name, demo_ ? L"HwWidgets 2.0 · DEMO" : L"HwWidgets 2.0", WS_OVERLAPPEDWINDOW,
+        const HWND window = CreateWindowExW(0, class_name, window_title(demo_), WS_OVERLAPPEDWINDOW,
             CW_USEDEFAULT, CW_USEDEFAULT, MulDiv(1150, GetDpiForSystem(), 96), MulDiv(760, GetDpiForSystem(), 96), nullptr, nullptr, instance_, main_.get());
         if (!window) return 1;
         log_.write(L"Inicio de HwWidgets C++.");
@@ -226,7 +230,7 @@ private:
         icon.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP;
         icon.uCallbackMessage = tray_message;
         icon.hIcon = LoadIconW(instance_, MAKEINTRESOURCEW(101));
-        wcscpy_s(icon.szTip, L"HwWidgets 2.0");
+        wcscpy_s(icon.szTip, window_title(demo_));
         tray_added_ = Shell_NotifyIconW(NIM_ADD, &icon) != FALSE;
     }
 
@@ -920,7 +924,7 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, PWSTR, int show) {
     if (!mutex) return 1;
     const bool exists = GetLastError() == ERROR_ALREADY_EXISTS;
     if (exists && !replace) {
-        HWND window = FindWindowW(L"HwWidgets.Cplus.Window", demo ? L"HwWidgets 2.0 · DEMO" : L"HwWidgets 2.0");
+        HWND window = FindWindowW(hw::ui::class_name, hw::ui::window_title(demo));
         if (window) { ShowWindow(window, SW_RESTORE); SetForegroundWindow(window); }
         CloseHandle(mutex);
         return 0;
