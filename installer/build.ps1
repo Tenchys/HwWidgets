@@ -17,7 +17,7 @@ foreach ($tool in $vcvars, $cmake, $ctest, $ninja) {
 
 $build = Join-Path $root 'build\native-release'
 $output = Join-Path $root 'artifacts'
-$version = '2.0.2'
+$version = '1.0.0'
 $files = Join-Path $output "portable-$version"
 $licenses = Join-Path $files 'licenses'
 $installerOutput = Join-Path $output 'installer'

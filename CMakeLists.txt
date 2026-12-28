@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.25)
 set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "Embedded")
-project(HwWidgets VERSION 2.0.2 LANGUAGES CXX)
+project(HwWidgets VERSION 1.0.0 LANGUAGES CXX)
 
 if(NOT WIN32 OR NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
     message(FATAL_ERROR "HwWidgets requires 64-bit Windows.")
